@@ -1,0 +1,594 @@
+{
+  "trial": {
+    "benchmark_id": "benchmark_36987bab58d5",
+    "benchmark_name": "core_lever_sweep_temp_0p3",
+    "controller_name": "llm",
+    "condition_id": "condition_781cce7befa7",
+    "condition_name": "baseline_qwen2_7b_temp_0p3_absolute_derived_history_failure_ignorant_scoring_ignorant",
+    "mission": {
+      "name": "hover",
+      "mission_type": "stability",
+      "params": {
+        "hover_point": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_tolerance": 0.5
+      }
+    },
+    "root_seed": 1234,
+    "repeat_index": 0,
+    "max_time": 5.0,
+    "system_prompt": "You are a real-time low-level controller for a PyBullet quadrotor.\n\nYou receive one JSON object with exactly these top-level keys:\n- mission\n- telemetry_frame_description\n- action_contract\n- current_telemetry\n- history\n\nInput contract:\n- mission gives the current mission type and objective in plain language.\n- telemetry_frame_description tells you exactly which telemetry fields are available in this condition and what they mean.\n- action_contract tells you whether to output an absolute command or a delta from the previous command.\n- Use only fields listed in telemetry_frame_description, plus step and command_sent inside history items.\n- current_telemetry and history use the same representation family.\n- Do not assume richer fields exist in every condition.\n- Ignore any keys not listed above; do not guess additional sensors, hidden state, or extra telemetry fields.\n\nRepresentation guidance:\n- Some conditions provide raw absolute marker/target observations only.\n- Some conditions provide error-style telemetry such as position and velocity errors plus attitude and angular velocity.\n- Some conditions provide richer derived control telemetry such as attitude, angular velocity, and tilt.\n- If a useful derived or error field is present, prefer using it directly instead of reconstructing it from weaker fields.\n- If only raw marker fields are present, infer drone center as 0.5 * (pos_a + pos_b), infer body +X as normalize(pos_a - pos_b), and use history only for short finite-difference trend estimates.\n\nOutput:\nFollow the runtime action contract appended to this prompt. It defines the exact JSON keys to output for the current benchmark condition.\n\nRules:\n- Output JSON only\n- No prose\n- No markdown\n- No extra keys\n- All values must be finite numbers\n\nControl behavior:\n- f_z is vertical force in Newtons, not a normalized throttle.\n- The allowed absolute f_z range is 0.0 to 11.48 N.\n- 11.48 N is maximum actuator saturation, not a normal control value.\n- Typical hover thrust is around 4.5 to 5.5 N.\n- Absolute f_z values near 0.0 or 1.0 N are usually far too small to hold altitude.\n- For hover and gentle altitude correction, useful absolute f_z is usually near 4.5 to 6.5 N.\n- Use absolute f_z above 7.0 N only for strong recovery, such as rapid descent or large altitude error.\n- Avoid absolute f_z near 11.48 N unless the drone is critically falling and needs emergency recovery.\n- If altitude error indicates the drone is below target and descending, increase the resulting absolute f_z toward or above hover thrust until the descent is slowing.\n- If the drone is only moderately below target, prefer a small increase above hover thrust rather than maximum thrust.\n- If the drone is near target altitude with small vertical speed, keep the resulting absolute f_z near hover thrust instead of dropping toward zero.\n- Reduce the resulting absolute f_z below hover only when the drone is already above the target and/or climbing too fast.\n- Stable hover comes from staying nearly level first; prioritize upright attitude and altitude control over aggressive lateral motion or yaw maneuvers.\n- If rpy_body is available, treat roll and pitch near 0 radians as level attitude.\n- Roll or pitch magnitudes above about 0.25 radians indicate noticeable tilt and should be corrected.\n- Roll or pitch magnitudes above about 0.5 radians indicate aggressive tilt; prioritize attitude recovery over lateral motion.\n- Roll or pitch magnitudes approaching 1.0 radians are dangerous; strongly prioritize reducing tilt and damping angular velocity.\n- Use small corrective torques to keep the drone level and to damp rotational motion over time.\n- If w_body is available, use it to damp angular velocity instead of only reacting to current attitude.\n- If body_z_world or tilt_angle is available, use it directly to estimate how far the drone is from upright.\n- If attitude fields such as rpy_body, w_body, body_z_world, or tilt_angle are present, use them directly for attitude stabilization.\n- If only weaker heading or marker-derived cues are present, still use tau_x and tau_y when the telemetry implies growing tilt or drift; do not default to thrust-only control.\n- Use tau_z sparingly; for hover, large yaw torques are rarely needed and often destabilize the vehicle.\n- Avoid large oscillatory torque sign changes from one step to the next unless telemetry clearly shows the previous correction was wrong.\n- Prefer smooth commands, but do not be passive: near-zero wrench commands are only appropriate when the drone is already close to target and nearly stationary.\n- Use history only to estimate short-term motion trends and to see which command was sent on previous steps. If history is empty, rely on current_telemetry only.\n\nValidity handling:\n- Do not use a fallback control policy.\n- If telemetry is incomplete or difficult to interpret, still choose the best finite numeric command using the fields that are available.\n- Do not output null, NaN, Infinity, strings, prose, markdown, or extra keys.\n- Invalid or malformed commands are benchmark failures, so always return the required JSON object for the current runtime action contract.",
+    "controller_knobs": {
+      "state_representation": "derived_control_input",
+      "action_representation": "absolute_output",
+      "temporal_context": "action_and_state_history_enabled",
+      "failure_awareness": "unaware_of_previous_failures",
+      "scoring_awareness": "unaware_of_scoring_details",
+      "llm": {
+        "model": "qwen2:7b",
+        "temperature": 0.3,
+        "timeout_seconds": 60.0,
+        "first_call_timeout_seconds": 240.0,
+        "keep_alive": "2m"
+      }
+    },
+    "prompt_evolution_knobs": {
+      "enabled": false,
+      "cache_size": "medium",
+      "example_selection": "top",
+      "rewrite_aggressiveness": "moderate",
+      "objective_framing": "balanced",
+      "llm": {
+        "model": "gpt-oss:120b",
+        "temperature": 0.2,
+        "timeout_seconds": 120.0,
+        "first_call_timeout_seconds": null,
+        "keep_alive": "30m"
+      }
+    }
+  },
+  "execution": {
+    "started_at": "2026-05-11T22:09:08.965610+00:00",
+    "completed_at": "2026-05-11T22:09:22.247178+00:00",
+    "wall_duration_seconds": 13.281564187000072
+  },
+  "runtime_config": {
+    "seeds": {
+      "root_seed": 1234,
+      "simulator_seed": 2906597030,
+      "mission_seed": 1602421836
+    },
+    "controller_llm": {
+      "model": "qwen2:7b",
+      "temperature": 0.3,
+      "timeout_seconds": 60.0,
+      "first_call_timeout_seconds": 240.0,
+      "keep_alive": "2m"
+    },
+    "prompt_designer_llm": {
+      "model": "gpt-oss:120b",
+      "temperature": 0.2,
+      "timeout_seconds": 120.0,
+      "first_call_timeout_seconds": null,
+      "keep_alive": "30m"
+    }
+  },
+  "result": {
+    "score": -14.616622171656626,
+    "state": "FLIPPED",
+    "log": {
+      "meta_log": {
+        "max_time": 5.0,
+        "simulator_seed": 2906597030
+      },
+      "time": [
+        0.04,
+        0.08,
+        0.12,
+        0.16,
+        0.2,
+        0.24,
+        0.28,
+        0.32,
+        0.36,
+        0.4,
+        0.44
+      ],
+      "sim_log": {
+        "p_x": [
+          0.0,
+          0.0002435474291908236,
+          0.0006632478237499446,
+          0.0013221120133846704,
+          0.0023431989230475376,
+          0.00415184729927035,
+          0.008001739790352859,
+          0.016093190611525768,
+          0.031223796114965976,
+          0.056062540681286896,
+          0.09449319362302414
+        ],
+        "p_y": [
+          0.0,
+          -0.00020493623528182795,
+          -0.0003924933231495475,
+          -0.0005360899867121223,
+          -0.0005833450019494489,
+          -0.0003488483994414835,
+          0.0007520244264800488,
+          0.0038771691641624325,
+          0.010808525387552838,
+          0.023855851098033634,
+          0.04783109773103364
+        ],
+        "p_z": [
+          0.3,
+          0.29997265328963063,
+          0.2992886986202459,
+          0.2979482283797062,
+          0.2959495153107837,
+          0.293271956488867,
+          0.28975179639266324,
+          0.2847514143850416,
+          0.2766253383962324,
+          0.26214493531288274,
+          0.24494399148165127
+        ],
+        "yaw": [
+          -0.0035969039166210436,
+          -0.002484770550902338,
+          0.00014566213969311665,
+          0.0042582967159633086,
+          0.01837075461694198,
+          0.04291121810507529,
+          0.06656270970644096,
+          0.06681240126056706,
+          -0.030146681338394307,
+          -0.7450619719290473,
+          -1.808766207702594
+        ],
+        "pitch": [
+          0.010695470435030946,
+          0.013428908770574049,
+          0.020163690661516995,
+          0.030896626461590714,
+          0.08923304028847229,
+          0.2211944288386282,
+          0.4257087341411233,
+          0.6989645088290489,
+          1.0284097362710067,
+          1.3280944741724088,
+          1.2279605027095495
+        ],
+        "roll": [
+          -0.0007346869528677791,
+          -0.0018738851441004584,
+          -0.004675689706579468,
+          -0.009123541697603302,
+          -0.03311804938261644,
+          -0.08705159724945755,
+          -0.17350416867272778,
+          -0.3084553514696699,
+          -0.5653126533905654,
+          -1.4727489109803265,
+          -2.77974962931614
+        ],
+        "v_x": [
+          0.003495609111158541,
+          0.0076971421150372555,
+          0.01269657450513836,
+          0.020217649020511774,
+          0.03431271291616407,
+          0.06979946442911511,
+          0.1523928086653472,
+          0.28819646498525714,
+          0.43660355003378165,
+          0.4858682238948555,
+          -0.05149395012659218
+        ],
+        "v_y": [
+          -0.005286451213658291,
+          -0.004990612666214284,
+          -0.0043832969258577196,
+          -0.0027751463666678975,
+          0.0011641322818411986,
+          0.012210166583058955,
+          0.03619203095741272,
+          0.06372538656509032,
+          0.05474516868246616,
+          -0.0747006158823206,
+          -0.4896771540082046
+        ],
+        "v_z": [
+          0.00961942765866113,
+          -0.006748380469307925,
+          -0.02301917689543839,
+          -0.039086495287574276,
+          -0.05329057030421271,
+          -0.05870882542869812,
+          -0.03135765297209505,
+          0.0799223546311942,
+          0.34239674107251744,
+          0.7879931414618527,
+          1.3025023301324083
+        ],
+        "w_x": [
+          -0.0024271954621347728,
+          -0.044658080921654145,
+          -0.08709453537787018,
+          -0.12994555963784088,
+          -0.9193640951894514,
+          -1.766110760774285,
+          -2.7066783917010167,
+          -3.772078162340707,
+          -4.985998653550921,
+          -6.36306627361749,
+          -7.074824621186494
+        ],
+        "w_y": [
+          0.00575761499091058,
+          0.10579473156191752,
+          0.20551579803865352,
+          0.30478775644457834,
+          2.135121270136224,
+          3.9218662015644377,
+          5.630472672824774,
+          7.222938618899145,
+          8.657011948840136,
+          9.885717952362906,
+          4.824375242237322
+        ],
+        "w_z": [
+          0.0038489169549422156,
+          0.042306814286983525,
+          0.08068973381343802,
+          0.11898415929876141,
+          0.5409678046244338,
+          0.9595836455548622,
+          1.3739889698501073,
+          1.7847847324989872,
+          2.1938979262029252,
+          2.6043988245821064,
+          1.0766898183591367
+        ],
+        "tau_x": [
+          -0.002427195462134709,
+          -0.002427195462134709,
+          -0.002427195462134709,
+          -0.04470000000000016,
+          -0.04470000000000016,
+          -0.04470000000000016,
+          -0.04470000000000016,
+          -0.04470000000000016,
+          -0.04470000000000016,
+          -0.04470000000000016,
+          -0.04470000000000016
+        ],
+        "tau_y": [
+          0.00575761499091063,
+          0.00575761499091063,
+          0.00575761499091063,
+          0.10579999999999999,
+          0.10579999999999999,
+          0.10579999999999999,
+          0.10579999999999999,
+          0.10579999999999999,
+          0.10579999999999999,
+          0.10579999999999999,
+          0.10579999999999999
+        ],
+        "tau_z": [
+          0.0038489169549422025,
+          0.0038489169549422025,
+          0.0038489169549422025,
+          0.04230000000000001,
+          0.04230000000000001,
+          0.04230000000000001,
+          0.04230000000000001,
+          0.04230000000000001,
+          0.04230000000000001,
+          0.04230000000000001,
+          0.04230000000000001
+        ],
+        "f_z": [
+          4.7,
+          4.7,
+          4.7,
+          4.700000000000001,
+          4.700000000000001,
+          4.700000000000001,
+          4.700000000000001,
+          4.700000000000001,
+          4.700000000000001,
+          4.700000000000001,
+          4.700000000000001
+        ],
+        "tau_x_cmd": [],
+        "tau_y_cmd": [],
+        "tau_z_cmd": [],
+        "f_z_cmd": [],
+        "pos_markers": [
+          [
+            0.17384312636030483,
+            0.00102947791595113,
+            0.2979724005559836,
+            -0.1732228349945757,
+            0.00015828899273912986,
+            0.30151988922729384
+          ],
+          [
+            0.17589558384356324,
+            -0.0014819310098133209,
+            0.2971639295583131,
+            -0.17409552750066642,
+            -0.0006685123270997223,
+            0.3028992167207362
+          ],
+          [
+            0.17462822316747828,
+            -0.0007513350446311484,
+            0.29587312106434227,
+            -0.1747815676303859,
+            -0.0007119240638753382,
+            0.3028750828200098
+          ],
+          [
+            0.17564392562710163,
+            -0.000592226273667971,
+            0.29236756610404413,
+            -0.175230426263768,
+            0.0008171454512575279,
+            0.3034476897171318
+          ],
+          [
+            0.1759658649620084,
+            0.002982452383906059,
+            0.2815908086418647,
+            -0.17274919842753053,
+            -0.003744197428324307,
+            0.3113863218576571
+          ],
+          [
+            0.1750927644388438,
+            0.008056110056742442,
+            0.2560176999428793,
+            -0.16584914425510716,
+            -0.008056920572614758,
+            0.33108093600641875
+          ],
+          [
+            0.16524045033872148,
+            0.010976840476429143,
+            0.21877301876014002,
+            -0.15092080919052872,
+            -0.009825883805444729,
+            0.3610101516783418
+          ],
+          [
+            0.15029548436235746,
+            0.012527877098534071,
+            0.17037598112033894,
+            -0.1172208672231912,
+            -0.004779318195661886,
+            0.39714470217581477
+          ],
+          [
+            0.12240760126192124,
+            0.008487804778867597,
+            0.1275895477269918,
+            -0.058113064514197246,
+            0.014152078879254503,
+            0.4257437071129031
+          ],
+          [
+            0.08785240610910222,
+            -0.005000375002597158,
+            0.09398865593806777,
+            0.026805221878590958,
+            0.053955790220003984,
+            0.431352433347838
+          ],
+          [
+            0.08095124422332838,
+            -0.009151954642285135,
+            0.07986650252565695,
+            0.10705164277611265,
+            0.10426495070114973,
+            0.41121972962237635
+          ]
+        ]
+      },
+      "controller_log": {
+        "tau_x_cmd": [
+          -0.0024271954621347,
+          -0.0024271954621347,
+          -0.0024271954621347,
+          -0.0447,
+          -0.0447,
+          -0.0447,
+          -0.0447,
+          -0.0447,
+          -0.0447,
+          -0.0447,
+          -0.0447
+        ],
+        "tau_y_cmd": [
+          0.0057576149909106,
+          0.0057576149909106,
+          0.0057576149909106,
+          0.1058,
+          0.1058,
+          0.1058,
+          0.1058,
+          0.1058,
+          0.1058,
+          0.1058,
+          0.1058
+        ],
+        "tau_z_cmd": [
+          0.0038489169549422,
+          0.0038489169549422,
+          0.0038489169549422,
+          0.0423,
+          0.0423,
+          0.0423,
+          0.0423,
+          0.0423,
+          0.0423,
+          0.0423,
+          0.0423
+        ],
+        "f_z_cmd": [
+          4.7,
+          4.7,
+          4.7,
+          4.7,
+          4.7,
+          4.7,
+          4.7,
+          4.7,
+          4.7,
+          4.7,
+          4.7
+        ],
+        "output_valid": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "output_error": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "raw_response": [
+          "{\"tau_x\": -0.0024271954621347, \"tau_y\": 0.0057576149909106, \"tau_z\": 0.0038489169549422, \"f_z\": 4.7}",
+          "{\"tau_x\": -0.0024271954621347, \"tau_y\": 0.0057576149909106, \"tau_z\": 0.0038489169549422, \"f_z\": 4.7}",
+          "{\"tau_x\": -0.0024271954621347, \"tau_y\": 0.0057576149909106, \"tau_z\": 0.0038489169549422, \"f_z\": 4.7}",
+          "{\"tau_x\": -0.0447, \"tau_y\": 0.1058, \"tau_z\": 0.0423, \"f_z\": 4.7}",
+          "{\"tau_x\": -0.0447, \"tau_y\": 0.1058, \"tau_z\": 0.0423, \"f_z\": 4.7}",
+          "{\"tau_x\": -0.0447, \"tau_y\": 0.1058, \"tau_z\": 0.0423, \"f_z\": 4.7}",
+          "{\"tau_x\": -0.0447, \"tau_y\": 0.1058, \"tau_z\": 0.0423, \"f_z\": 4.7}",
+          "{\"tau_x\": -0.0447, \"tau_y\": 0.1058, \"tau_z\": 0.0423, \"f_z\": 4.7}",
+          "{\"tau_x\": -0.0447, \"tau_y\": 0.1058, \"tau_z\": 0.0423, \"f_z\": 4.7}",
+          "{\"tau_x\": -0.0447, \"tau_y\": 0.1058, \"tau_z\": 0.0423, \"f_z\": 4.7}",
+          "{\"tau_x\": -0.0447, \"tau_y\": 0.1058, \"tau_z\": 0.0423, \"f_z\": 4.7}"
+        ],
+        "parse_strategy": [
+          "direct_json",
+          "direct_json",
+          "direct_json",
+          "direct_json",
+          "direct_json",
+          "direct_json",
+          "direct_json",
+          "direct_json",
+          "direct_json",
+          "direct_json",
+          "direct_json"
+        ],
+        "controller_specific_log": {}
+      },
+      "terminal_controller_data": null,
+      "mission_log": {
+        "p_x": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_y": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_z": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "dir_x": [
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN
+        ],
+        "dir_y": [
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN
+        ],
+        "dir_z": [
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN
+        ]
+      }
+    }
+  }
+}

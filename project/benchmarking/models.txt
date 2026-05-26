@@ -1,0 +1,6 @@
+# One Ollama model name per line.
+# Blank lines and lines starting with # are ignored.
+qwen2.5:14b
+qwen2.5-coder:14b
+qwen3:14b
+qwen:14b

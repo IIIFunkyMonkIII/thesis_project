@@ -1,0 +1,19 @@
+{
+  "benchmark_id": "benchmark_e5c385bb3de3",
+  "benchmark_number": 1,
+  "benchmark_name": "core_lever_sweep",
+  "controller_name": "llm",
+  "status": "completed",
+  "total_trials": 96,
+  "completed_trials": 96,
+  "record_videos": false,
+  "output_dir": "lever_sweeps/core_lever_sweep_temp0",
+  "spec_path": "lever_sweeps/core_lever_sweep_temp0/spec.json",
+  "executions_json_path": "lever_sweeps/core_lever_sweep_temp0/executions.json",
+  "executions_csv_path": "lever_sweeps/core_lever_sweep_temp0/executions.csv",
+  "started_at": "2026-05-11T19:32:15.025966+00:00",
+  "updated_at": "2026-05-11T20:26:55.248162+00:00",
+  "completed_at": "2026-05-11T20:26:55.248166+00:00",
+  "failed_at": null,
+  "failure_message": null
+}

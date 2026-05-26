@@ -1,0 +1,315 @@
+  Model
+    architecture        qwen2    
+    parameters          7.3B     
+    context length      65536    
+    embedding length    4096     
+    quantization        Q4_0     
+
+  Capabilities
+    completion    
+
+  Parameters
+    stop    "<|im_start|>"    
+    stop    "<|im_end|>"      
+
+  System
+    You are a helpful assistant.    
+
+  License
+    ../../../Qwen/CodeQwen1.5-7B-Chat/LICENSE    
+
+----------------------------------------
+  Model
+    architecture        llama     
+    parameters          8.0B      
+    context length      131072    
+    embedding length    4096      
+    quantization        Q4_K_M    
+
+  Capabilities
+    completion    
+    tools         
+
+  Parameters
+    stop    "<|start_header_id|>"    
+    stop    "<|end_header_id|>"      
+    stop    "<|eot_id|>"             
+
+  License
+    LLAMA 3.1 COMMUNITY LICENSE AGREEMENT            
+    Llama 3.1 Version Release Date: July 23, 2024    
+    ...                                              
+
+----------------------------------------
+  Model
+    architecture        llama     
+    parameters          7.2B      
+    context length      32768     
+    embedding length    4096      
+    quantization        Q4_K_M    
+
+  Capabilities
+    completion    
+    tools         
+
+  Parameters
+    stop    "[INST]"     
+    stop    "[/INST]"    
+
+  License
+    Apache License               
+    Version 2.0, January 2004    
+    ...                          
+
+----------------------------------------
+  Model
+    architecture        qwen2    
+    parameters          7.6B     
+    context length      4096     
+    embedding length    3584     
+    quantization        Q4_0     
+
+  Capabilities
+    completion    
+
+  Parameters
+    stop    "<|im_start|>"    
+    stop    "<|im_end|>"      
+
+  License
+    Apache License               
+    Version 2.0, January 2004    
+    ...                          
+
+----------------------------------------
+  Model
+    architecture        qwen2     
+    parameters          14.8B     
+    context length      32768     
+    embedding length    5120      
+    quantization        Q4_K_M    
+
+  Capabilities
+    completion    
+    tools         
+    insert        
+
+  System
+    You are Qwen, created by Alibaba Cloud. You are a helpful assistant.    
+
+  License
+    Apache License               
+    Version 2.0, January 2004    
+    ...                          
+
+----------------------------------------
+  Model
+    architecture        qwen2     
+    parameters          7.6B      
+    context length      32768     
+    embedding length    3584      
+    quantization        Q4_K_M    
+
+  Capabilities
+    completion    
+    tools         
+    insert        
+
+  System
+    You are Qwen, created by Alibaba Cloud. You are a helpful assistant.    
+
+  License
+    Apache License               
+    Version 2.0, January 2004    
+    ...                          
+
+----------------------------------------
+  Model
+    architecture        qwen2     
+    parameters          14.8B     
+    context length      32768     
+    embedding length    5120      
+    quantization        Q4_K_M    
+
+  Capabilities
+    completion    
+    tools         
+
+  System
+    You are Qwen, created by Alibaba Cloud. You are a helpful assistant.    
+
+  License
+    Apache License               
+    Version 2.0, January 2004    
+    ...                          
+
+----------------------------------------
+  Model
+    architecture        qwen2     
+    parameters          32.8B     
+    context length      32768     
+    embedding length    5120      
+    quantization        Q4_K_M    
+
+  Capabilities
+    completion    
+    tools         
+
+  System
+    You are Qwen, created by Alibaba Cloud. You are a helpful assistant.    
+
+  License
+    Apache License               
+    Version 2.0, January 2004    
+    ...                          
+
+----------------------------------------
+  Model
+    architecture        qwen2     
+    parameters          3.1B      
+    context length      32768     
+    embedding length    2048      
+    quantization        Q4_K_M    
+
+  Capabilities
+    completion    
+    tools         
+
+  System
+    You are Qwen, created by Alibaba Cloud. You are a helpful assistant.    
+
+  License
+    Qwen RESEARCH LICENSE AGREEMENT                                     
+    Qwen RESEARCH LICENSE AGREEMENT Release Date: September 19, 2024    
+    ...                                                                 
+
+----------------------------------------
+  Model
+    architecture        qwen2     
+    parameters          72.7B     
+    context length      32768     
+    embedding length    8192      
+    quantization        Q4_K_M    
+
+  Capabilities
+    completion    
+    tools         
+
+  System
+    You are Qwen, created by Alibaba Cloud. You are a helpful assistant.    
+
+  License
+    Qwen RESEARCH LICENSE AGREEMENT                                     
+    Qwen RESEARCH LICENSE AGREEMENT Release Date: September 19, 2024    
+    ...                                                                 
+
+----------------------------------------
+  Model
+    architecture        qwen2     
+    parameters          7.6B      
+    context length      32768     
+    embedding length    3584      
+    quantization        Q4_K_M    
+
+  Capabilities
+    completion    
+    tools         
+
+  System
+    You are Qwen, created by Alibaba Cloud. You are a helpful assistant.    
+
+  License
+    Apache License               
+    Version 2.0, January 2004    
+    ...                          
+
+----------------------------------------
+  Model
+    architecture        qwen2    
+    parameters          7.6B     
+    context length      32768    
+    embedding length    3584     
+    quantization        Q4_0     
+
+  Capabilities
+    completion    
+    tools         
+
+  Parameters
+    stop    "<|im_start|>"    
+    stop    "<|im_end|>"      
+
+  System
+    You are a helpful assistant.    
+
+  License
+    Apache License               
+    Version 2.0, January 2004    
+    ...                          
+
+----------------------------------------
+  Model
+    architecture        qwen3     
+    parameters          14.8B     
+    context length      40960     
+    embedding length    5120      
+    quantization        Q4_K_M    
+
+  Capabilities
+    completion    
+    tools         
+    thinking      
+
+  Parameters
+    repeat_penalty    1                 
+    stop              "<|im_start|>"    
+    stop              "<|im_end|>"      
+    temperature       0.6               
+    top_k             20                
+    top_p             0.95              
+
+  License
+    Apache License               
+    Version 2.0, January 2004    
+    ...                          
+
+----------------------------------------
+  Model
+    architecture        qwen2    
+    parameters          14B      
+    context length      32768    
+    embedding length    5120     
+    quantization        Q4_0     
+
+  Capabilities
+    completion    
+
+  Parameters
+    stop    "<|im_start|>"    
+    stop    "<|im_end|>"      
+
+  License
+    Tongyi Qianwen LICENSE AGREEMENT               
+    Tongyi Qianwen Release Date: August 3, 2023    
+    ...                                            
+
+----------------------------------------
+  Model
+    architecture        qwen2    
+    parameters          8B       
+    context length      32768    
+    embedding length    4096     
+    quantization        Q4_0     
+
+  Capabilities
+    completion    
+
+  Parameters
+    stop    "<|im_start|>"    
+    stop    "<|im_end|>"      
+
+  License
+    Tongyi Qianwen LICENSE AGREEMENT               
+    Tongyi Qianwen Release Date: August 3, 2023    
+    ...                                            
+

@@ -1,0 +1,167 @@
+{
+  "name": "constant_thrust_sweep",
+  "controller_name": "constant_thrust",
+  "missions": [
+    {
+      "name": "hover",
+      "mission_type": "stability",
+      "params": {
+        "hover_point": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_tolerance": 0.5
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "name": "constant_fz_4p75",
+      "controller_knobs": {
+        "state_representation": "raw_state_input",
+        "action_representation": "absolute_output",
+        "temporal_context": "action_and_state_history_enabled",
+        "failure_awareness": "unaware_of_previous_failures",
+        "scoring_awareness": "unaware_of_scoring_details",
+        "llm": {
+          "model": "qwen2.5-coder:7b",
+          "temperature": 0.0,
+          "timeout_seconds": 120.0,
+          "first_call_timeout_seconds": null,
+          "keep_alive": "30m"
+        }
+      },
+      "prompt_evolution_knobs": {
+        "enabled": false,
+        "cache_size": "medium",
+        "example_selection": "top",
+        "rewrite_aggressiveness": "moderate",
+        "objective_framing": "balanced",
+        "llm": {
+          "model": "gpt-oss:120b",
+          "temperature": 0.2,
+          "timeout_seconds": 120.0,
+          "first_call_timeout_seconds": null,
+          "keep_alive": "30m"
+        }
+      },
+      "system_prompt": null,
+      "tags": [],
+      "notes": "Open-loop constant vertical force f_z=4.75 N, zero torque."
+    },
+    {
+      "name": "constant_fz_5",
+      "controller_knobs": {
+        "state_representation": "raw_state_input",
+        "action_representation": "absolute_output",
+        "temporal_context": "action_and_state_history_enabled",
+        "failure_awareness": "unaware_of_previous_failures",
+        "scoring_awareness": "unaware_of_scoring_details",
+        "llm": {
+          "model": "qwen2.5-coder:7b",
+          "temperature": 0.0,
+          "timeout_seconds": 120.0,
+          "first_call_timeout_seconds": null,
+          "keep_alive": "30m"
+        }
+      },
+      "prompt_evolution_knobs": {
+        "enabled": false,
+        "cache_size": "medium",
+        "example_selection": "top",
+        "rewrite_aggressiveness": "moderate",
+        "objective_framing": "balanced",
+        "llm": {
+          "model": "gpt-oss:120b",
+          "temperature": 0.2,
+          "timeout_seconds": 120.0,
+          "first_call_timeout_seconds": null,
+          "keep_alive": "30m"
+        }
+      },
+      "system_prompt": null,
+      "tags": [],
+      "notes": "Open-loop constant vertical force f_z=5 N, zero torque."
+    },
+    {
+      "name": "constant_fz_5p25",
+      "controller_knobs": {
+        "state_representation": "raw_state_input",
+        "action_representation": "absolute_output",
+        "temporal_context": "action_and_state_history_enabled",
+        "failure_awareness": "unaware_of_previous_failures",
+        "scoring_awareness": "unaware_of_scoring_details",
+        "llm": {
+          "model": "qwen2.5-coder:7b",
+          "temperature": 0.0,
+          "timeout_seconds": 120.0,
+          "first_call_timeout_seconds": null,
+          "keep_alive": "30m"
+        }
+      },
+      "prompt_evolution_knobs": {
+        "enabled": false,
+        "cache_size": "medium",
+        "example_selection": "top",
+        "rewrite_aggressiveness": "moderate",
+        "objective_framing": "balanced",
+        "llm": {
+          "model": "gpt-oss:120b",
+          "temperature": 0.2,
+          "timeout_seconds": 120.0,
+          "first_call_timeout_seconds": null,
+          "keep_alive": "30m"
+        }
+      },
+      "system_prompt": null,
+      "tags": [],
+      "notes": "Open-loop constant vertical force f_z=5.25 N, zero torque."
+    },
+    {
+      "name": "constant_fz_5p5",
+      "controller_knobs": {
+        "state_representation": "raw_state_input",
+        "action_representation": "absolute_output",
+        "temporal_context": "action_and_state_history_enabled",
+        "failure_awareness": "unaware_of_previous_failures",
+        "scoring_awareness": "unaware_of_scoring_details",
+        "llm": {
+          "model": "qwen2.5-coder:7b",
+          "temperature": 0.0,
+          "timeout_seconds": 120.0,
+          "first_call_timeout_seconds": null,
+          "keep_alive": "30m"
+        }
+      },
+      "prompt_evolution_knobs": {
+        "enabled": false,
+        "cache_size": "medium",
+        "example_selection": "top",
+        "rewrite_aggressiveness": "moderate",
+        "objective_framing": "balanced",
+        "llm": {
+          "model": "gpt-oss:120b",
+          "temperature": 0.2,
+          "timeout_seconds": 120.0,
+          "first_call_timeout_seconds": null,
+          "keep_alive": "30m"
+        }
+      },
+      "system_prompt": null,
+      "tags": [],
+      "notes": "Open-loop constant vertical force f_z=5.5 N, zero torque."
+    }
+  ],
+  "root_seeds": [
+    1234,
+    2345,
+    3456,
+    4567,
+    5678
+  ],
+  "repeats": 1,
+  "max_time": 5.0,
+  "default_system_prompt": null,
+  "notes": "Open-loop baseline sweep that sends zero torque and constant vertical force. Thrust values are 4.75, 5.0, 5.25, and 5.5 N across the five controller-testing seeds."
+}

@@ -1,0 +1,12 @@
+# One base prompt per line.
+# Blank lines and lines starting with # are ignored.
+#
+# Accepted formats:
+#   path/to/prompt.txt
+#   label = path/to/prompt.txt
+#
+# Relative paths are resolved relative to this file first, then the working directory.
+baseline = ../controller/LLM/system_prompt.txt
+lean = ../controller/LLM/lean_system_prompt.txt
+lean_no_thrust_hint = ../controller/LLM/lean_system_prompt.txt
+lean_nudge = ../controller/LLM/lean_nudge_system_prompt.txt

@@ -1,0 +1,726 @@
+[
+  {
+    "benchmark_id": "benchmark_f4f1791c07c1",
+    "benchmark_name": "constant_thrust_sweep",
+    "controller_name": "constant_thrust",
+    "group_level": "benchmark",
+    "condition_id": null,
+    "condition_name": null,
+    "mission_id": null,
+    "mission_name": null,
+    "mission_type": null,
+    "trial_count": 20,
+    "success_count": 0,
+    "failure_count": 20,
+    "success_rate": 0.0,
+    "success_rate_ci95_low": 0.0,
+    "success_rate_ci95_high": 0.0,
+    "score": {
+      "count": 20,
+      "mean": -2.2837687044166812,
+      "std": 4.291659896486836,
+      "ci95_low": -4.1646715843281195,
+      "ci95_high": -0.4028658245052432
+    },
+    "duration": {
+      "count": 20,
+      "mean": 4.101999999999999,
+      "std": 1.5554021987897535,
+      "ci95_low": 3.4203149304260796,
+      "ci95_high": 4.783685069573919
+    },
+    "num_steps": {
+      "count": 20,
+      "mean": 102.55,
+      "std": 38.885054969743834,
+      "ci95_low": 85.507873260652,
+      "ci95_high": 119.59212673934799
+    },
+    "final_distance_to_target": {
+      "count": 20,
+      "mean": 5.516221846681022,
+      "std": 3.9943590108177447,
+      "ci95_low": 3.7656168248344724,
+      "ci95_high": 7.266826868527572
+    },
+    "max_speed": {
+      "count": 20,
+      "mean": 2.2432397682110987,
+      "std": 1.415689545038677,
+      "ci95_low": 1.6227864688936213,
+      "ci95_high": 2.863693067528576
+    },
+    "mean_speed": {
+      "count": 20,
+      "mean": 1.2072967816946643,
+      "std": 0.848543090439023,
+      "ci95_low": 0.8354063754110205,
+      "ci95_high": 1.5791871879783081
+    },
+    "active_command_fraction": {
+      "count": 20,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci95_low": 1.0,
+      "ci95_high": 1.0
+    },
+    "terminal_state_counts": {
+      "GROUNDED": 5,
+      "TIMEOUT": 15
+    },
+    "failure_terminal_state_counts": {
+      "GROUNDED": 5,
+      "TIMEOUT": 15
+    }
+  },
+  {
+    "benchmark_id": "benchmark_f4f1791c07c1",
+    "benchmark_name": "constant_thrust_sweep",
+    "controller_name": "constant_thrust",
+    "group_level": "condition",
+    "condition_id": "condition_9016255dbd4a",
+    "condition_name": "constant_fz_4p75",
+    "mission_id": null,
+    "mission_name": null,
+    "mission_type": null,
+    "trial_count": 5,
+    "success_count": 0,
+    "failure_count": 5,
+    "success_rate": 0.0,
+    "success_rate_ci95_low": 0.0,
+    "success_rate_ci95_high": 0.0,
+    "score": {
+      "count": 5,
+      "mean": -9.716758780882477,
+      "std": 0.004861975167839547,
+      "ci95_low": -9.721020490018718,
+      "ci95_high": -9.712497071746236
+    },
+    "duration": {
+      "count": 5,
+      "mean": 1.4080000000000001,
+      "std": 0.015999999999999924,
+      "ci95_low": 1.3939753816451215,
+      "ci95_high": 1.4220246183548788
+    },
+    "num_steps": {
+      "count": 5,
+      "mean": 35.2,
+      "std": 0.4,
+      "ci95_low": 34.84938454112804,
+      "ci95_high": 35.55061545887197
+    },
+    "final_distance_to_target": {
+      "count": 5,
+      "mean": 0.985978177145778,
+      "std": 0.002930363982007613,
+      "ci95_low": 0.9834095998652442,
+      "ci95_high": 0.9885467544263117
+    },
+    "max_speed": {
+      "count": 5,
+      "mean": 0.4269717025728664,
+      "std": 0.009624297273769717,
+      "ci95_low": 0.4185356340604589,
+      "ci95_high": 0.43540777108527384
+    },
+    "mean_speed": {
+      "count": 5,
+      "mean": 0.21295800898589418,
+      "std": 0.002238134972896532,
+      "ci95_low": 0.21099619718454538,
+      "ci95_high": 0.21491982078724298
+    },
+    "active_command_fraction": {
+      "count": 5,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci95_low": 1.0,
+      "ci95_high": 1.0
+    },
+    "terminal_state_counts": {
+      "GROUNDED": 5
+    },
+    "failure_terminal_state_counts": {
+      "GROUNDED": 5
+    }
+  },
+  {
+    "benchmark_id": "benchmark_f4f1791c07c1",
+    "benchmark_name": "constant_thrust_sweep",
+    "controller_name": "constant_thrust",
+    "group_level": "condition",
+    "condition_id": "condition_4880034642c8",
+    "condition_name": "constant_fz_5",
+    "mission_id": null,
+    "mission_name": null,
+    "mission_type": null,
+    "trial_count": 5,
+    "success_count": 0,
+    "failure_count": 5,
+    "success_rate": 0.0,
+    "success_rate_ci95_low": 0.0,
+    "success_rate_ci95_high": 0.0,
+    "score": {
+      "count": 5,
+      "mean": 0.25977718972838504,
+      "std": 0.01068314407723597,
+      "ci95_low": 0.2504130010712965,
+      "ci95_high": 0.2691413783854736
+    },
+    "duration": {
+      "count": 5,
+      "mean": 5.0,
+      "std": 0.0,
+      "ci95_low": 5.0,
+      "ci95_high": 5.0
+    },
+    "num_steps": {
+      "count": 5,
+      "mean": 125.0,
+      "std": 0.0,
+      "ci95_low": 125.0,
+      "ci95_high": 125.0
+    },
+    "final_distance_to_target": {
+      "count": 5,
+      "mean": 2.807165231913679,
+      "std": 0.32106505346079117,
+      "ci95_low": 2.525739304296409,
+      "ci95_high": 3.0885911595309485
+    },
+    "max_speed": {
+      "count": 5,
+      "mean": 1.5171552981342322,
+      "std": 0.25230674736219477,
+      "ci95_low": 1.2959986831270087,
+      "ci95_high": 1.7383119131414557
+    },
+    "mean_speed": {
+      "count": 5,
+      "mean": 0.6571289392292506,
+      "std": 0.061473588858705915,
+      "ci95_low": 0.6032449628137461,
+      "ci95_high": 0.7110129156447552
+    },
+    "active_command_fraction": {
+      "count": 5,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci95_low": 1.0,
+      "ci95_high": 1.0
+    },
+    "terminal_state_counts": {
+      "TIMEOUT": 5
+    },
+    "failure_terminal_state_counts": {
+      "TIMEOUT": 5
+    }
+  },
+  {
+    "benchmark_id": "benchmark_f4f1791c07c1",
+    "benchmark_name": "constant_thrust_sweep",
+    "controller_name": "constant_thrust",
+    "group_level": "condition",
+    "condition_id": "condition_1f3b41ce6da0",
+    "condition_name": "constant_fz_5p25",
+    "mission_id": null,
+    "mission_name": null,
+    "mission_type": null,
+    "trial_count": 5,
+    "success_count": 0,
+    "failure_count": 5,
+    "success_rate": 0.0,
+    "success_rate_ci95_low": 0.0,
+    "success_rate_ci95_high": 0.0,
+    "score": {
+      "count": 5,
+      "mean": 0.18251180761722435,
+      "std": 0.003186017694154234,
+      "ci95_low": 0.17971913997769912,
+      "ci95_high": 0.1853044752567496
+    },
+    "duration": {
+      "count": 5,
+      "mean": 5.0,
+      "std": 0.0,
+      "ci95_low": 5.0,
+      "ci95_high": 5.0
+    },
+    "num_steps": {
+      "count": 5,
+      "mean": 125.0,
+      "std": 0.0,
+      "ci95_low": 125.0,
+      "ci95_high": 125.0
+    },
+    "final_distance_to_target": {
+      "count": 5,
+      "mean": 6.941133413698919,
+      "std": 0.11461546392109591,
+      "ci95_low": 6.8406685300076235,
+      "ci95_high": 7.041598297390215
+    },
+    "max_speed": {
+      "count": 5,
+      "mean": 2.8526579949487916,
+      "std": 0.1193224225705746,
+      "ci95_low": 2.7480672800905497,
+      "ci95_high": 2.9572487098070335
+    },
+    "mean_speed": {
+      "count": 5,
+      "mean": 1.5372704546629274,
+      "std": 0.026566304419100645,
+      "ci95_low": 1.513984062126839,
+      "ci95_high": 1.5605568471990159
+    },
+    "active_command_fraction": {
+      "count": 5,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci95_low": 1.0,
+      "ci95_high": 1.0
+    },
+    "terminal_state_counts": {
+      "TIMEOUT": 5
+    },
+    "failure_terminal_state_counts": {
+      "TIMEOUT": 5
+    }
+  },
+  {
+    "benchmark_id": "benchmark_f4f1791c07c1",
+    "benchmark_name": "constant_thrust_sweep",
+    "controller_name": "constant_thrust",
+    "group_level": "condition",
+    "condition_id": "condition_f8f7fc5bc586",
+    "condition_name": "constant_fz_5p5",
+    "mission_id": null,
+    "mission_name": null,
+    "mission_type": null,
+    "trial_count": 5,
+    "success_count": 0,
+    "failure_count": 5,
+    "success_rate": 0.0,
+    "success_rate_ci95_low": 0.0,
+    "success_rate_ci95_high": 0.0,
+    "score": {
+      "count": 5,
+      "mean": 0.13939496587014233,
+      "std": 0.0013490283897457879,
+      "ci95_low": 0.13821249035038724,
+      "ci95_high": 0.14057744138989742
+    },
+    "duration": {
+      "count": 5,
+      "mean": 5.0,
+      "std": 0.0,
+      "ci95_low": 5.0,
+      "ci95_high": 5.0
+    },
+    "num_steps": {
+      "count": 5,
+      "mean": 125.0,
+      "std": 0.0,
+      "ci95_low": 125.0,
+      "ci95_high": 125.0
+    },
+    "final_distance_to_target": {
+      "count": 5,
+      "mean": 11.33061056396571,
+      "std": 0.06166840487002369,
+      "ci95_low": 11.276555823787195,
+      "ci95_high": 11.384665304144225
+    },
+    "max_speed": {
+      "count": 5,
+      "mean": 4.176174077188504,
+      "std": 0.07116479108747154,
+      "ci95_low": 4.113795387481851,
+      "ci95_high": 4.2385527668951575
+    },
+    "mean_speed": {
+      "count": 5,
+      "mean": 2.4218297239005837,
+      "std": 0.01563915185848948,
+      "ci95_low": 2.408121402887502,
+      "ci95_high": 2.4355380449136654
+    },
+    "active_command_fraction": {
+      "count": 5,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci95_low": 1.0,
+      "ci95_high": 1.0
+    },
+    "terminal_state_counts": {
+      "TIMEOUT": 5
+    },
+    "failure_terminal_state_counts": {
+      "TIMEOUT": 5
+    }
+  },
+  {
+    "benchmark_id": "benchmark_f4f1791c07c1",
+    "benchmark_name": "constant_thrust_sweep",
+    "controller_name": "constant_thrust",
+    "group_level": "mission",
+    "condition_id": null,
+    "condition_name": null,
+    "mission_id": "mission_108e08e3be4d",
+    "mission_name": "hover",
+    "mission_type": "stability",
+    "trial_count": 20,
+    "success_count": 0,
+    "failure_count": 20,
+    "success_rate": 0.0,
+    "success_rate_ci95_low": 0.0,
+    "success_rate_ci95_high": 0.0,
+    "score": {
+      "count": 20,
+      "mean": -2.2837687044166812,
+      "std": 4.291659896486836,
+      "ci95_low": -4.1646715843281195,
+      "ci95_high": -0.4028658245052432
+    },
+    "duration": {
+      "count": 20,
+      "mean": 4.101999999999999,
+      "std": 1.5554021987897535,
+      "ci95_low": 3.4203149304260796,
+      "ci95_high": 4.783685069573919
+    },
+    "num_steps": {
+      "count": 20,
+      "mean": 102.55,
+      "std": 38.885054969743834,
+      "ci95_low": 85.507873260652,
+      "ci95_high": 119.59212673934799
+    },
+    "final_distance_to_target": {
+      "count": 20,
+      "mean": 5.516221846681022,
+      "std": 3.9943590108177447,
+      "ci95_low": 3.7656168248344724,
+      "ci95_high": 7.266826868527572
+    },
+    "max_speed": {
+      "count": 20,
+      "mean": 2.2432397682110987,
+      "std": 1.415689545038677,
+      "ci95_low": 1.6227864688936213,
+      "ci95_high": 2.863693067528576
+    },
+    "mean_speed": {
+      "count": 20,
+      "mean": 1.2072967816946643,
+      "std": 0.848543090439023,
+      "ci95_low": 0.8354063754110205,
+      "ci95_high": 1.5791871879783081
+    },
+    "active_command_fraction": {
+      "count": 20,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci95_low": 1.0,
+      "ci95_high": 1.0
+    },
+    "terminal_state_counts": {
+      "GROUNDED": 5,
+      "TIMEOUT": 15
+    },
+    "failure_terminal_state_counts": {
+      "GROUNDED": 5,
+      "TIMEOUT": 15
+    }
+  },
+  {
+    "benchmark_id": "benchmark_f4f1791c07c1",
+    "benchmark_name": "constant_thrust_sweep",
+    "controller_name": "constant_thrust",
+    "group_level": "condition_mission",
+    "condition_id": "condition_9016255dbd4a",
+    "condition_name": "constant_fz_4p75",
+    "mission_id": "mission_108e08e3be4d",
+    "mission_name": "hover",
+    "mission_type": "stability",
+    "trial_count": 5,
+    "success_count": 0,
+    "failure_count": 5,
+    "success_rate": 0.0,
+    "success_rate_ci95_low": 0.0,
+    "success_rate_ci95_high": 0.0,
+    "score": {
+      "count": 5,
+      "mean": -9.716758780882477,
+      "std": 0.004861975167839547,
+      "ci95_low": -9.721020490018718,
+      "ci95_high": -9.712497071746236
+    },
+    "duration": {
+      "count": 5,
+      "mean": 1.4080000000000001,
+      "std": 0.015999999999999924,
+      "ci95_low": 1.3939753816451215,
+      "ci95_high": 1.4220246183548788
+    },
+    "num_steps": {
+      "count": 5,
+      "mean": 35.2,
+      "std": 0.4,
+      "ci95_low": 34.84938454112804,
+      "ci95_high": 35.55061545887197
+    },
+    "final_distance_to_target": {
+      "count": 5,
+      "mean": 0.985978177145778,
+      "std": 0.002930363982007613,
+      "ci95_low": 0.9834095998652442,
+      "ci95_high": 0.9885467544263117
+    },
+    "max_speed": {
+      "count": 5,
+      "mean": 0.4269717025728664,
+      "std": 0.009624297273769717,
+      "ci95_low": 0.4185356340604589,
+      "ci95_high": 0.43540777108527384
+    },
+    "mean_speed": {
+      "count": 5,
+      "mean": 0.21295800898589418,
+      "std": 0.002238134972896532,
+      "ci95_low": 0.21099619718454538,
+      "ci95_high": 0.21491982078724298
+    },
+    "active_command_fraction": {
+      "count": 5,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci95_low": 1.0,
+      "ci95_high": 1.0
+    },
+    "terminal_state_counts": {
+      "GROUNDED": 5
+    },
+    "failure_terminal_state_counts": {
+      "GROUNDED": 5
+    }
+  },
+  {
+    "benchmark_id": "benchmark_f4f1791c07c1",
+    "benchmark_name": "constant_thrust_sweep",
+    "controller_name": "constant_thrust",
+    "group_level": "condition_mission",
+    "condition_id": "condition_4880034642c8",
+    "condition_name": "constant_fz_5",
+    "mission_id": "mission_108e08e3be4d",
+    "mission_name": "hover",
+    "mission_type": "stability",
+    "trial_count": 5,
+    "success_count": 0,
+    "failure_count": 5,
+    "success_rate": 0.0,
+    "success_rate_ci95_low": 0.0,
+    "success_rate_ci95_high": 0.0,
+    "score": {
+      "count": 5,
+      "mean": 0.25977718972838504,
+      "std": 0.01068314407723597,
+      "ci95_low": 0.2504130010712965,
+      "ci95_high": 0.2691413783854736
+    },
+    "duration": {
+      "count": 5,
+      "mean": 5.0,
+      "std": 0.0,
+      "ci95_low": 5.0,
+      "ci95_high": 5.0
+    },
+    "num_steps": {
+      "count": 5,
+      "mean": 125.0,
+      "std": 0.0,
+      "ci95_low": 125.0,
+      "ci95_high": 125.0
+    },
+    "final_distance_to_target": {
+      "count": 5,
+      "mean": 2.807165231913679,
+      "std": 0.32106505346079117,
+      "ci95_low": 2.525739304296409,
+      "ci95_high": 3.0885911595309485
+    },
+    "max_speed": {
+      "count": 5,
+      "mean": 1.5171552981342322,
+      "std": 0.25230674736219477,
+      "ci95_low": 1.2959986831270087,
+      "ci95_high": 1.7383119131414557
+    },
+    "mean_speed": {
+      "count": 5,
+      "mean": 0.6571289392292506,
+      "std": 0.061473588858705915,
+      "ci95_low": 0.6032449628137461,
+      "ci95_high": 0.7110129156447552
+    },
+    "active_command_fraction": {
+      "count": 5,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci95_low": 1.0,
+      "ci95_high": 1.0
+    },
+    "terminal_state_counts": {
+      "TIMEOUT": 5
+    },
+    "failure_terminal_state_counts": {
+      "TIMEOUT": 5
+    }
+  },
+  {
+    "benchmark_id": "benchmark_f4f1791c07c1",
+    "benchmark_name": "constant_thrust_sweep",
+    "controller_name": "constant_thrust",
+    "group_level": "condition_mission",
+    "condition_id": "condition_1f3b41ce6da0",
+    "condition_name": "constant_fz_5p25",
+    "mission_id": "mission_108e08e3be4d",
+    "mission_name": "hover",
+    "mission_type": "stability",
+    "trial_count": 5,
+    "success_count": 0,
+    "failure_count": 5,
+    "success_rate": 0.0,
+    "success_rate_ci95_low": 0.0,
+    "success_rate_ci95_high": 0.0,
+    "score": {
+      "count": 5,
+      "mean": 0.18251180761722435,
+      "std": 0.003186017694154234,
+      "ci95_low": 0.17971913997769912,
+      "ci95_high": 0.1853044752567496
+    },
+    "duration": {
+      "count": 5,
+      "mean": 5.0,
+      "std": 0.0,
+      "ci95_low": 5.0,
+      "ci95_high": 5.0
+    },
+    "num_steps": {
+      "count": 5,
+      "mean": 125.0,
+      "std": 0.0,
+      "ci95_low": 125.0,
+      "ci95_high": 125.0
+    },
+    "final_distance_to_target": {
+      "count": 5,
+      "mean": 6.941133413698919,
+      "std": 0.11461546392109591,
+      "ci95_low": 6.8406685300076235,
+      "ci95_high": 7.041598297390215
+    },
+    "max_speed": {
+      "count": 5,
+      "mean": 2.8526579949487916,
+      "std": 0.1193224225705746,
+      "ci95_low": 2.7480672800905497,
+      "ci95_high": 2.9572487098070335
+    },
+    "mean_speed": {
+      "count": 5,
+      "mean": 1.5372704546629274,
+      "std": 0.026566304419100645,
+      "ci95_low": 1.513984062126839,
+      "ci95_high": 1.5605568471990159
+    },
+    "active_command_fraction": {
+      "count": 5,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci95_low": 1.0,
+      "ci95_high": 1.0
+    },
+    "terminal_state_counts": {
+      "TIMEOUT": 5
+    },
+    "failure_terminal_state_counts": {
+      "TIMEOUT": 5
+    }
+  },
+  {
+    "benchmark_id": "benchmark_f4f1791c07c1",
+    "benchmark_name": "constant_thrust_sweep",
+    "controller_name": "constant_thrust",
+    "group_level": "condition_mission",
+    "condition_id": "condition_f8f7fc5bc586",
+    "condition_name": "constant_fz_5p5",
+    "mission_id": "mission_108e08e3be4d",
+    "mission_name": "hover",
+    "mission_type": "stability",
+    "trial_count": 5,
+    "success_count": 0,
+    "failure_count": 5,
+    "success_rate": 0.0,
+    "success_rate_ci95_low": 0.0,
+    "success_rate_ci95_high": 0.0,
+    "score": {
+      "count": 5,
+      "mean": 0.13939496587014233,
+      "std": 0.0013490283897457879,
+      "ci95_low": 0.13821249035038724,
+      "ci95_high": 0.14057744138989742
+    },
+    "duration": {
+      "count": 5,
+      "mean": 5.0,
+      "std": 0.0,
+      "ci95_low": 5.0,
+      "ci95_high": 5.0
+    },
+    "num_steps": {
+      "count": 5,
+      "mean": 125.0,
+      "std": 0.0,
+      "ci95_low": 125.0,
+      "ci95_high": 125.0
+    },
+    "final_distance_to_target": {
+      "count": 5,
+      "mean": 11.33061056396571,
+      "std": 0.06166840487002369,
+      "ci95_low": 11.276555823787195,
+      "ci95_high": 11.384665304144225
+    },
+    "max_speed": {
+      "count": 5,
+      "mean": 4.176174077188504,
+      "std": 0.07116479108747154,
+      "ci95_low": 4.113795387481851,
+      "ci95_high": 4.2385527668951575
+    },
+    "mean_speed": {
+      "count": 5,
+      "mean": 2.4218297239005837,
+      "std": 0.01563915185848948,
+      "ci95_low": 2.408121402887502,
+      "ci95_high": 2.4355380449136654
+    },
+    "active_command_fraction": {
+      "count": 5,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci95_low": 1.0,
+      "ci95_high": 1.0
+    },
+    "terminal_state_counts": {
+      "TIMEOUT": 5
+    },
+    "failure_terminal_state_counts": {
+      "TIMEOUT": 5
+    }
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "benchmark_id": "benchmark_03fe1310802b",
+  "benchmark_number": 1,
+  "benchmark_name": "qwen25_model_throughput_smoke",
+  "controller_name": "llm",
+  "status": "completed",
+  "total_trials": 5,
+  "completed_trials": 5,
+  "record_videos": false,
+  "output_dir": "smoke/qwen25_72b_smoke",
+  "spec_path": "smoke/qwen25_72b_smoke/spec.json",
+  "executions_json_path": "smoke/qwen25_72b_smoke/executions.json",
+  "executions_csv_path": "smoke/qwen25_72b_smoke/executions.csv",
+  "started_at": "2026-05-10T15:03:21.332179+00:00",
+  "updated_at": "2026-05-10T15:12:12.918607+00:00",
+  "completed_at": "2026-05-10T15:12:12.918611+00:00",
+  "failed_at": null,
+  "failure_message": null
+}

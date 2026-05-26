@@ -1,0 +1,19 @@
+{
+  "benchmark_id": "benchmark_71b9e73feaf3",
+  "benchmark_number": 1,
+  "benchmark_name": "focused_7b_model_sweep",
+  "controller_name": "llm",
+  "status": "completed",
+  "total_trials": 48,
+  "completed_trials": 48,
+  "record_videos": false,
+  "output_dir": "release_sweeps/focused_7b_models_expanded_2026_05_14",
+  "spec_path": "release_sweeps/focused_7b_models_expanded_2026_05_14/spec.json",
+  "executions_json_path": "release_sweeps/focused_7b_models_expanded_2026_05_14/executions.json",
+  "executions_csv_path": "release_sweeps/focused_7b_models_expanded_2026_05_14/executions.csv",
+  "started_at": "2026-05-14T18:16:58.313684+00:00",
+  "updated_at": "2026-05-14T18:40:11.020566+00:00",
+  "completed_at": "2026-05-14T18:40:11.020571+00:00",
+  "failed_at": null,
+  "failure_message": null
+}

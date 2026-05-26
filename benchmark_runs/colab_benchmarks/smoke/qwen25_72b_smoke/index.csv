@@ -1,0 +1,2 @@
+benchmark_id,benchmark_number,benchmark_name,controller_name,status,total_trials,completed_trials,record_videos,output_dir,spec_path,executions_json_path,executions_csv_path,started_at,updated_at,completed_at,failed_at,failure_message
+benchmark_03fe1310802b,1,qwen25_model_throughput_smoke,llm,completed,5,5,False,smoke/qwen25_72b_smoke,smoke/qwen25_72b_smoke/spec.json,smoke/qwen25_72b_smoke/executions.json,smoke/qwen25_72b_smoke/executions.csv,2026-05-10T15:03:21.332179+00:00,2026-05-10T15:12:12.918607+00:00,2026-05-10T15:12:12.918611+00:00,,

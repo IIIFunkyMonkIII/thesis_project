@@ -1,0 +1,13 @@
+benchmark_dir,benchmark_dir_name,benchmark_family,benchmark_name,manifest_total_trials,spec_condition_count,spec_seed_count,spec_repeats,expected_trials_from_spec,trial_metrics_csv_exists,executions_csv_exists,json_result_count,trial_metric_row_count,execution_row_count,loaded_trial_count,missing_fz_trace_count
+constant_thrust/hover_thrust_sweep,hover_thrust_sweep,constant_thrust,constant_thrust_sweep,20,4,5,1,20,True,True,20,20,20,20,0
+lever_sweeps/core_lever_sweep_temp0,core_lever_sweep_temp0,lever_sweeps,core_lever_sweep,96,48,2,1,96,True,True,96,96,96,96,0
+lever_sweeps/core_lever_sweep_temp0p3,core_lever_sweep_temp0p3,lever_sweeps,core_lever_sweep_temp_0p3,96,48,2,1,96,True,True,96,96,96,96,0
+lever_sweeps/llama_no_thrust_hint_history_sweep,llama_no_thrust_hint_history_sweep,lever_sweeps,llama_no_thrust_hint_history_sweep,4,2,2,1,4,True,True,4,4,4,4,0
+model_sweeps/broad_model_sweep_2026_05_10,broad_model_sweep_2026_05_10,model_sweeps,broad_model_sweep,72,36,2,1,72,True,True,72,72,72,72,0
+model_sweeps/broad_model_sweep_additional_2026_05_14,broad_model_sweep_additional_2026_05_14,model_sweeps,broad_model_sweep,48,24,2,1,48,True,True,48,48,48,48,0
+release_sweeps/focused_7b_models_expanded_2026_05_14,focused_7b_models_expanded_2026_05_14,release_sweeps,focused_7b_model_sweep,48,24,2,1,48,True,True,48,48,48,48,0
+release_sweeps/focused_7b_models_full_2026_05_11,focused_7b_models_full_2026_05_11,release_sweeps,focused_7b_model_sweep,30,6,5,1,30,True,True,30,30,30,30,0
+release_sweeps/focused_7b_models_initial_2026_05_10,focused_7b_models_initial_2026_05_10,release_sweeps,focused_7b_model_sweep,12,6,2,1,12,True,True,12,12,12,12,0
+release_sweeps/qwen_14b_release_sweep_2026_05_14,qwen_14b_release_sweep_2026_05_14,release_sweeps,focused_7b_model_sweep,32,16,2,1,32,True,True,32,32,32,32,0
+smoke/qwen25_3b_7b_72b_smoke,qwen25_3b_7b_72b_smoke,smoke,qwen25_model_throughput_smoke,15,3,5,1,15,False,True,10,0,10,10,0
+smoke/qwen25_72b_smoke,qwen25_72b_smoke,smoke,qwen25_model_throughput_smoke,5,1,5,1,5,True,True,5,5,5,5,0

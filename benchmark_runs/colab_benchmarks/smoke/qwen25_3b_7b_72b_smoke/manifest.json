@@ -1,0 +1,19 @@
+{
+  "benchmark_id": "benchmark_15c97d0ebccf",
+  "benchmark_number": 1,
+  "benchmark_name": "qwen25_model_throughput_smoke",
+  "controller_name": "llm",
+  "status": "failed",
+  "total_trials": 15,
+  "completed_trials": 10,
+  "record_videos": false,
+  "output_dir": "smoke/qwen25_3b_7b_72b_smoke",
+  "spec_path": "smoke/qwen25_3b_7b_72b_smoke/spec.json",
+  "executions_json_path": "smoke/qwen25_3b_7b_72b_smoke/executions.json",
+  "executions_csv_path": "smoke/qwen25_3b_7b_72b_smoke/executions.csv",
+  "started_at": "2026-05-10T14:23:28.769977+00:00",
+  "updated_at": "2026-05-10T14:38:57.873711+00:00",
+  "completed_at": null,
+  "failed_at": "2026-05-10T14:38:57.873725+00:00",
+  "failure_message": "model requires more system memory (15.7 GiB) than is available (6.5 GiB) (status code: 500)"
+}

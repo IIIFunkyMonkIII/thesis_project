@@ -1,0 +1,15 @@
+numpy
+pandas
+seaborn
+matplotlib
+scipy
+sympy
+pybullet
+meshcat
+pyzmq
+imageio
+imageio-ffmpeg
+umsgpack
+ollama
+pydantic
+requests

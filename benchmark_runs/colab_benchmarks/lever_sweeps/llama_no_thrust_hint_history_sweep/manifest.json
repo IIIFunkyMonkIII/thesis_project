@@ -1,0 +1,19 @@
+{
+  "benchmark_id": "benchmark_76f4ab284cbf",
+  "benchmark_number": 1,
+  "benchmark_name": "llama_no_thrust_hint_history_sweep",
+  "controller_name": "llm",
+  "status": "completed",
+  "total_trials": 4,
+  "completed_trials": 4,
+  "record_videos": false,
+  "output_dir": "lever_sweeps/llama_no_thrust_hint_history_sweep",
+  "spec_path": "lever_sweeps/llama_no_thrust_hint_history_sweep/spec.json",
+  "executions_json_path": "lever_sweeps/llama_no_thrust_hint_history_sweep/executions.json",
+  "executions_csv_path": "lever_sweeps/llama_no_thrust_hint_history_sweep/executions.csv",
+  "started_at": "2026-05-11T21:48:43.836495+00:00",
+  "updated_at": "2026-05-11T21:49:03.500208+00:00",
+  "completed_at": "2026-05-11T21:49:03.500212+00:00",
+  "failed_at": null,
+  "failure_message": null
+}

@@ -1,0 +1,19 @@
+{
+  "benchmark_id": "benchmark_b7ace77003b3",
+  "benchmark_number": 1,
+  "benchmark_name": "broad_model_sweep",
+  "controller_name": "llm",
+  "status": "completed",
+  "total_trials": 72,
+  "completed_trials": 72,
+  "record_videos": false,
+  "output_dir": "model_sweeps/broad_model_sweep_2026_05_10",
+  "spec_path": "model_sweeps/broad_model_sweep_2026_05_10/spec.json",
+  "executions_json_path": "model_sweeps/broad_model_sweep_2026_05_10/executions.json",
+  "executions_csv_path": "model_sweeps/broad_model_sweep_2026_05_10/executions.csv",
+  "started_at": "2026-05-10T16:09:24.584903+00:00",
+  "updated_at": "2026-05-10T17:11:26.722163+00:00",
+  "completed_at": "2026-05-10T17:11:26.722168+00:00",
+  "failed_at": null,
+  "failure_message": null
+}

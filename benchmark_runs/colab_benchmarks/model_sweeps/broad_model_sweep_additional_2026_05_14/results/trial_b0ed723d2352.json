@@ -1,0 +1,360 @@
+{
+  "trial": {
+    "benchmark_id": "benchmark_100ceafbd28b",
+    "benchmark_name": "broad_model_sweep",
+    "controller_name": "llm",
+    "condition_id": "condition_dabee3bb31f4",
+    "condition_name": "lean_qwen2_5_32b_temp_0_delta_derived_no_history_failure_ignorant_scoring_ignorant",
+    "mission": {
+      "name": "hover",
+      "mission_type": "stability",
+      "params": {
+        "hover_point": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_tolerance": 0.5
+      }
+    },
+    "root_seed": 5678,
+    "repeat_index": 0,
+    "max_time": 5.0,
+    "system_prompt": "You are a real-time low-level controller for a PyBullet quadrotor.\n\nYou receive one JSON object with exactly these top-level keys:\n- mission\n- telemetry_frame_description\n- action_contract\n- current_telemetry\n- history\n\nUse only fields listed in telemetry_frame_description, plus step and command_sent inside history items.\nDo not assume hidden sensors, richer state, or extra telemetry fields.\n\ncurrent_telemetry and history use the same representation family.\naction_contract defines whether to output an absolute command or a delta command.\n\nFollow the runtime action contract exactly.\nOutput JSON only.\nNo prose.\nNo markdown.\nNo extra keys.\nAll values must be finite numbers.\n\nChoose the command that best satisfies the mission objective using the available telemetry and recent history.\n\nValidity handling:\n- Do not use a fallback control policy.\n- If telemetry is incomplete or difficult to interpret, still choose the best finite numeric command using the fields that are available.\n- Do not output null, NaN, Infinity, strings, prose, markdown, or extra keys.\n- Invalid or malformed commands are benchmark failures, so always return the required JSON object for the current runtime action contract.",
+    "controller_knobs": {
+      "state_representation": "derived_control_input",
+      "action_representation": "output_delta_added_onto_previous_input",
+      "temporal_context": "no_history",
+      "failure_awareness": "unaware_of_previous_failures",
+      "scoring_awareness": "unaware_of_scoring_details",
+      "llm": {
+        "model": "qwen2.5:32b",
+        "temperature": 0.0,
+        "timeout_seconds": 60.0,
+        "first_call_timeout_seconds": 240.0,
+        "keep_alive": "2m"
+      }
+    },
+    "prompt_evolution_knobs": {
+      "enabled": false,
+      "cache_size": "medium",
+      "example_selection": "top",
+      "rewrite_aggressiveness": "moderate",
+      "objective_framing": "balanced",
+      "llm": {
+        "model": "gpt-oss:120b",
+        "temperature": 0.2,
+        "timeout_seconds": 120.0,
+        "first_call_timeout_seconds": null,
+        "keep_alive": "30m"
+      }
+    }
+  },
+  "execution": {
+    "started_at": "2026-05-14T17:14:10.045510+00:00",
+    "completed_at": "2026-05-14T17:14:20.211120+00:00",
+    "wall_duration_seconds": 10.165618134999931
+  },
+  "runtime_config": {
+    "seeds": {
+      "root_seed": 5678,
+      "simulator_seed": 2995279714,
+      "mission_seed": 1037625918
+    },
+    "controller_llm": {
+      "model": "qwen2.5:32b",
+      "temperature": 0.0,
+      "timeout_seconds": 60.0,
+      "first_call_timeout_seconds": 240.0,
+      "keep_alive": "2m"
+    },
+    "prompt_designer_llm": {
+      "model": "gpt-oss:120b",
+      "temperature": 0.2,
+      "timeout_seconds": 120.0,
+      "first_call_timeout_seconds": null,
+      "keep_alive": "30m"
+    }
+  },
+  "result": {
+    "score": -14.807832109966542,
+    "state": "CRASHED",
+    "log": {
+      "meta_log": {
+        "max_time": 5.0,
+        "simulator_seed": 2995279714
+      },
+      "time": [
+        0.04,
+        0.08,
+        0.12,
+        0.16,
+        0.2
+      ],
+      "sim_log": {
+        "p_x": [
+          0.0,
+          -0.00034408149224214254,
+          -0.0006868447785137298,
+          -0.0010264145293723218,
+          -0.0013629977200430728
+        ],
+        "p_y": [
+          0.0,
+          -0.00011790358476778922,
+          -0.00023907643987433017,
+          -0.00035884521345814075,
+          -0.0004594868062675028
+        ],
+        "p_z": [
+          0.3,
+          0.29080337385784544,
+          0.2682667368043908,
+          0.23386590129390944,
+          0.18864880320514613
+        ],
+        "yaw": [
+          -0.012217833127705562,
+          -0.011920257203226117,
+          -0.013475687328960036,
+          -0.018236464877039442,
+          -0.026584378269389086
+        ],
+        "pitch": [
+          -7.820256874629768e-05,
+          0.0005113949695052043,
+          0.0006721047141092011,
+          -0.0001707192459334853,
+          -0.001867941441833631
+        ],
+        "roll": [
+          0.001965248046306094,
+          0.0009826365327309868,
+          -0.0018162302479313927,
+          -0.007117757517465114,
+          -0.015608451891528296
+        ],
+        "v_x": [
+          -0.008573615030207071,
+          -0.008376147018590793,
+          -0.008049726612414949,
+          -0.008560920929985002,
+          -0.01062544587328632
+        ],
+        "v_y": [
+          -0.0030258762478195477,
+          -0.0034327968847786784,
+          -0.0019340391600496491,
+          0.003764096956793471,
+          0.01671070705376495
+        ],
+        "v_z": [
+          -0.009774233639721517,
+          -0.3619072458313125,
+          -0.6842052678579342,
+          -0.9653674687198365,
+          -1.229167114895633
+        ],
+        "w_x": [
+          -0.002837184939473343,
+          -0.03759777507454163,
+          -0.08933639202473578,
+          -0.15839341983630723,
+          -0.24494849788847306
+        ],
+        "w_y": [
+          0.018029628437790404,
+          0.012786292933231467,
+          -0.0011460072901003492,
+          -0.032038628462812024,
+          -0.04464888606268685
+        ],
+        "w_z": [
+          0.007425557817786364,
+          0.007407854139046684,
+          -0.06665249687824837,
+          -0.1505881426374613,
+          -0.24428003823086558
+        ],
+        "tau_x": [
+          -0.0019999999999999996,
+          -0.0029826365327309118,
+          -0.0039826365327308745,
+          -0.004982636532730914,
+          -0.005982636532730914
+        ],
+        "tau_y": [
+          -0.0003000000000000031,
+          -0.0008113949695052015,
+          -0.0018113949695052023,
+          -0.0008113949695051981,
+          -0.0009113949695051898
+        ],
+        "tau_z": [
+          -0.0,
+          -0.007407854139046699,
+          -0.008407854139046704,
+          -0.0094078541390467,
+          -0.0104078541390467
+        ],
+        "f_z": [
+          0.5,
+          0.8619061134546558,
+          1.3619061134546557,
+          1.5619061134546557,
+          2.061906113454656
+        ],
+        "tau_x_cmd": [],
+        "tau_y_cmd": [],
+        "tau_z_cmd": [],
+        "f_z_cmd": [],
+        "pos_markers": [
+          [
+            0.17443936742721108,
+            -0.0021904515264412824,
+            0.2997647539379906,
+            -0.17373147117076704,
+            0.002716297951731483,
+            0.2992841068141692
+          ],
+          [
+            0.17533036782493897,
+            -0.0012162353723631316,
+            0.2897479068957691,
+            -0.175326931730916,
+            0.0017712985945929625,
+            0.29177708910055133
+          ],
+          [
+            0.172608234597941,
+            -0.0017432926694192822,
+            0.2657557922984087,
+            -0.17544576234130965,
+            0.00019930898706025778,
+            0.2682504661533447
+          ],
+          [
+            0.17298719333502308,
+            -0.0038884546557290214,
+            0.23455801075247254,
+            -0.1747090042831977,
+            0.001426970727113316,
+            0.23348277034265957
+          ],
+          [
+            0.1732257493199229,
+            -0.00457546676341731,
+            0.18919446659061523,
+            -0.17694316825516113,
+            0.00276258420355596,
+            0.18699027577379507
+          ]
+        ]
+      },
+      "controller_log": {
+        "tau_x_cmd": [
+          -0.002,
+          -0.0029826365327309,
+          -0.0039826365327309005,
+          -0.0049826365327309005,
+          -0.005982636532730901
+        ],
+        "tau_y_cmd": [
+          -0.0003,
+          -0.0008113949695051999,
+          -0.0018113949695051999,
+          -0.0008113949695051999,
+          -0.0009113949695051999
+        ],
+        "tau_z_cmd": [
+          0.0,
+          -0.0074078541390467,
+          -0.0084078541390467,
+          -0.009407854139046701,
+          -0.010407854139046702
+        ],
+        "f_z_cmd": [
+          0.5,
+          0.8619061134546557,
+          1.3619061134546557,
+          1.5619061134546557,
+          2.061906113454656
+        ],
+        "output_valid": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "output_error": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "raw_response": [
+          "{\n  \"delta_tau_x\": -0.002,\n  \"delta_tau_y\": -0.0003,\n  \"delta_tau_z\": 0.0,\n  \"delta_f_z\": 0.5\n}",
+          "{\n  \"delta_tau_x\": -0.0009826365327309,\n  \"delta_tau_y\": -0.0005113949695052,\n  \"delta_tau_z\": -0.0074078541390467,\n  \"delta_f_z\": 0.3619061134546558\n}",
+          "{\n  \"delta_tau_x\": -0.001,\n  \"delta_tau_y\": -0.001,\n  \"delta_tau_z\": -0.001,\n  \"delta_f_z\": 0.5\n}",
+          "{\n  \"delta_tau_x\": -0.001,\n  \"delta_tau_y\": 0.001,\n  \"delta_tau_z\": -0.001,\n  \"delta_f_z\": 0.2\n}",
+          "{\n  \"delta_tau_x\": -0.001,\n  \"delta_tau_y\": -0.0001,\n  \"delta_tau_z\": -0.001,\n  \"delta_f_z\": 0.5\n}"
+        ],
+        "parse_strategy": [
+          "direct_json",
+          "direct_json",
+          "direct_json",
+          "direct_json",
+          "direct_json"
+        ],
+        "controller_specific_log": {}
+      },
+      "terminal_controller_data": null,
+      "mission_log": {
+        "p_x": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_y": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p_z": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "dir_x": [
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN
+        ],
+        "dir_y": [
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN
+        ],
+        "dir_z": [
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN
+        ]
+      }
+    }
+  }
+}

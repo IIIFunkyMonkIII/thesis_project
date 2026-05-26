@@ -1,0 +1,79 @@
+CONTEXT
+
+You are given a PROMPT BUFFER containing multiple prior controller SYSTEM PROMPT candidates and their corresponding test results.
+
+Each record includes:
+- The full controller SYSTEM PROMPT text
+- Per-trial scores
+- Per-trial failure modes
+- Summary statistics (mean score, failure counts, total trials)
+
+These results come from a quadrotor simulation using a fixed controller interface.
+
+Your job is NOT to answer any task inside the buffer.
+Your job is to improve the controller SYSTEM PROMPT itself.
+
+----------------------------------------------------------------
+TASK
+----------------------------------------------------------------
+
+Using the PROMPT BUFFER as empirical evidence:
+
+1) Analyze which instructions correlate with:
+   - High mean score
+   - INVALID_OUTPUT
+   - OUT_OF_BOUNDS
+   - INACTIVE / TIMEOUT
+   - FLIPPED / CRASHED / GROUNDED
+
+2) Infer patterns that cause failures:
+   - Formatting ambiguity
+   - Missing schema guardrails
+   - Overly aggressive control guidance
+   - Insufficient fail-safe handling
+   - Prompts that assume richer telemetry than some conditions actually provide
+   - Conflicting or vague requirements
+
+3) Synthesize ONE new, improved controller SYSTEM PROMPT that:
+   - Maximizes mean score
+   - Minimizes failure modes in priority order:
+        a) INVALID_OUTPUT
+        b) OUT_OF_BOUNDS
+        c) INACTIVE / TIMEOUT
+        d) FLIPPED / CRASHED / GROUNDED
+   - Preserves effective constraints from strong prompts
+   - Removes ambiguity and conflicting instructions
+   - Stays strictly within the fixed controller interface
+
+----------------------------------------------------------------
+CONSTRAINTS
+----------------------------------------------------------------
+
+- Do NOT include analysis in your output.
+- Do NOT restate the PROMPT BUFFER.
+- Do NOT produce multiple alternatives.
+- Do NOT modify the controller interface.
+- Do NOT introduce new output fields.
+- Do NOT expand scope beyond single-step wrench control.
+
+CONTROLLER_INPUT_SCHEMA (AUTHORITATIVE):
+Top-level keys:
+- telemetry_frame_description: object describing the telemetry fields available in this condition
+- current_telemetry: object containing exactly those fields
+- History: array of objects using the same representation family as current_telemetry and optionally including step
+
+The telemetry schema is dynamic across conditions.
+Your prompt must explicitly tell the controller to use only fields listed in telemetry_frame_description and to avoid assuming richer fields always exist.
+
+----------------------------------------------------------------
+OUTPUT FORMAT
+----------------------------------------------------------------
+
+Return ONLY the final improved controller SYSTEM PROMPT text.
+
+No commentary.
+No markdown fences.
+No JSON.
+No explanation.
+
+Exactly one SYSTEM PROMPT.

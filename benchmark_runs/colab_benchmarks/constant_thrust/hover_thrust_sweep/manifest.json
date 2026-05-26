@@ -1,0 +1,19 @@
+{
+  "benchmark_id": "benchmark_f4f1791c07c1",
+  "benchmark_number": 1,
+  "benchmark_name": "constant_thrust_sweep",
+  "controller_name": "constant_thrust",
+  "status": "completed",
+  "total_trials": 20,
+  "completed_trials": 20,
+  "record_videos": false,
+  "output_dir": "constant_thrust/hover_thrust_sweep",
+  "spec_path": "constant_thrust/hover_thrust_sweep/spec.json",
+  "executions_json_path": "constant_thrust/hover_thrust_sweep/executions.json",
+  "executions_csv_path": "constant_thrust/hover_thrust_sweep/executions.csv",
+  "started_at": "2026-05-11T21:30:11.811930+00:00",
+  "updated_at": "2026-05-11T21:30:12.829260+00:00",
+  "completed_at": "2026-05-11T21:30:12.829269+00:00",
+  "failed_at": null,
+  "failure_message": null
+}
